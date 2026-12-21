@@ -22,6 +22,7 @@
     const edge = header.offsetHeight + 16;
     header.classList.toggle('solid', hero.getBoundingClientRect().bottom <= edge);
     const current = $('#about').getBoundingClientRect().top <= edge ? '#about'
+      : $('#materials').getBoundingClientRect().top <= edge ? '#materials'
       : works.getBoundingClientRect().top <= edge ? '#works' : '#top';
     for (const link of $$('nav a')) {
       if (link.hash === current) link.setAttribute('aria-current', 'location');
@@ -50,8 +51,8 @@
   // Change the still on request. The opening frame stays put for a first read.
   const reel = [
     ['ear','《耳》','台湾微电影','制片'],
-    ['notes','《传纸条》','台湾微电影','摄影'],
-    ['stage','人大话剧团','舞台选集','表演'],
+    ['homecoming','《归去来》','冬夜专场','宣传组组长'],
+    ['window','《窗户上有人！》','冬夜专场','导演'],
     ['popka','《晚安，泊普卡》','毕业大戏','联合制作人']
   ];
   let frame = 0;
@@ -85,7 +86,49 @@
   onSwipe(hero, changeFrame);
 
   // The short selection and the full, searchable archive share a single catalog.
-  const featured = ['ear','captcha','notes','popka','farewell','stage'].map(byId);
+  const paths = {
+    '精选': ['vista','ruc-2025','ear','hbn-research','homecoming','creator-profiles','popka','cherry-editorial'],
+    '内容运营': ['vista','ruc-2025','homecoming','cherry-editorial','winter-editorial','captcha','farewell','shanbei-editorial'],
+    '产品运营': ['ruc-2025','creator-profiles','hbn-research','pet-travel'],
+    '内容制作': ['ear','vista','window','popka','notes','stage','lottery','theatre'],
+    '营销策划': ['hbn-research','homecoming','cherry-editorial','winter-editorial']
+  };
+  let focus = '精选';
+  const featured = paths[focus].map(byId);
+  function cover(p) {
+    if (p.id === 'vista') {
+      return '<span class="cover triptych">' + [2, 1, 5].map(n =>
+        '<img width="258" height="348" loading="lazy" src="media/vista-' + n + '.webp" alt="">'
+      ).join('') + '</span>';
+    }
+    return '<span class="cover"><img width="840" height="525" src="media/' + p.id + '-cover.webp" loading="lazy" alt=""></span>';
+  }
+  function setFocus(direction) {
+    focus = direction;
+    if (all) toggleArchive(false,false);
+    else renderGallery();
+  }
+  // Each portfolio direction can be shared directly with a recruiter.
+  const focusLinks = $$('[data-focus]');
+  function applyDirection(scroll) {
+    const link = focusLinks.find(el => el.hash === location.hash);
+    if (!link) return;
+    setFocus(link.dataset.focus);
+    if(scroll) works.scrollIntoView({behavior:'instant'});
+  }
+  for (const btn of $$('#focus button')) btn.onclick = () => {
+    const link = focusLinks.find(el => el.dataset.focus === btn.textContent);
+    setFocus(btn.textContent);
+    history.replaceState(null,'',link.hash);
+  };
+  for (const link of focusLinks) link.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+    setFocus(link.dataset.focus);
+    works.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+  });
+  for (const link of $$('nav a[href="#works"]')) link.addEventListener('click', () => setFocus('精选'));
   let all = false, category = '全部', selection = featured;
   const categories = ['全部','微电影','数据新闻','戏剧','图文与策划','视觉设计'];
   const label = p => ['ear','notes'].includes(p.id) ? '台湾微电影' : p.category;
@@ -96,17 +139,18 @@
   function renderGallery() {
     const q = search.value.toLocaleLowerCase().trim().split(/\s+/);
     selection = all ? projects.filter(p => {
-      const text = [p.title, label(p), p.tag, p.year, p.description, p.detail, p.source, ...p.captions].join(' ').toLocaleLowerCase();
+      const text = [p.title, p.focus, ...Object.keys(paths).filter(k=>paths[k].includes(p.id)), p.summary, label(p), p.tag, p.year, p.description, p.detail, p.source, ...p.captions].join(' ').toLocaleLowerCase();
       return (category === '全部' || p.category === category) && q.every(word => text.includes(word));
-    }) : featured;
+    }) : paths[focus].map(byId);
+    for (const btn of $$('#focus button')) btn.setAttribute('aria-pressed', btn.textContent === focus);
     for (const btn of $$('.filters button')) btn.setAttribute('aria-pressed', btn.textContent === category);
     $('#results').textContent = '共 ' + selection.length + ' 个项目';
     $('.empty').hidden = selection.length > 0;
     gallery.innerHTML = selection.map(p =>
       '<a class="project-card" href="#project/' + p.id + '">' +
-        '<span class="cover"><img width="840" height="525" src="media/' + p.id + '-cover.webp" loading="lazy" alt=""></span>' +
-        '<span class="card-type">' + label(p) + '<i></i>' + p.tag + '</span>' +
-        '<span class="card-name"><b>' + p.title + '</b>' + icon('away') + '</span></a>'
+        cover(p) + '<span class="card-type">' + (all ? label(p) : p.focus || label(p)) + '<i></i>' + p.tag + '</span>' +
+        '<span class="card-name"><b>' + p.title + '</b>' + icon('away') + '</span>' +
+        (!all ? '<span class="card-note">' + (p.summary || p.description) + '</span>' : '') + '</a>'
     ).join('');
   }
   function toggleArchive(enable, scroll = true) {
@@ -114,6 +158,9 @@
     category = '全部';
     search.value = '';
     $('#tools').hidden = !all;
+    $('#focus').hidden = all;
+    if (!enable) gallery.classList.remove('rows');
+    if (!enable) { $('.view-mode').setAttribute('aria-label','切换为列表'); $('.view-mode').innerHTML=icon('list'); }
     $('#work-title').textContent = all ? '全部作品' : '精选作品';
     $('.works .section-name span').textContent = all ? 'ALL WORKS' : 'SELECTED WORKS';
     $('.section-title .toggle-all').innerHTML = (all ? '返回精选' : '全部作品 <span class="count">' + projects.length + '</span>') + icon('arrow');
@@ -125,7 +172,7 @@
       if (location.hash !== '#works') history.replaceState(null, '', '#works');
     }
   }
-  for (const btn of $$('.toggle-all')) btn.onclick = () => toggleArchive(!all);
+  for (const btn of $$('.toggle-all')) btn.onclick = () => { focus='精选'; toggleArchive(!all); };
   $('#reset').onclick = () => toggleArchive(true, false);
   search.oninput = renderGallery;
   $('.view-mode').onclick = e => {
@@ -160,6 +207,51 @@
 
   let active, imageIndex = 0, playlist = [], opener;
   const body = $('.project-body'), photo = $('.photo-pan img'), pan = $('.photo-pan');
+  // The source images are public excerpts only. Keep original private documents outside this repository.
+  const samples = [
+    ['hbn-research','hbn-p8','用户调研','HBN','回收 153 份问卷，筛出 130 份有效样本。97 位受访者年龄在 18 至 25 岁之间，占有效样本的 74.6%。'],
+    ['ruc-2025','ruc-2025-3','完读率排行','RUC 新闻坊','哪些报道让读者读到了最后？对照年度完读率与传播力排名，分别看阅读深度和分享意愿。'],
+    ['ear','ear-continuity','顺景表','《耳》','把夜戏和日戏分开，同一场地集中拍。第七场的耳环和桌面摆设要留给第十一场接戏。'],
+    ['ear','ear-night','夜戏日程','《耳》','先布光、排走位，再拍街道和室内夜戏。最后半小时留给器材归还和素材双备份。'],
+    ['homecoming','homecoming-schedule','宣传排期','《归去来》','小剧场视频、抢票预告和领票通知，分别列出制作时间、发布节点和对接人。'],
+    ['homecoming','homecoming-plan','线下活动策划案','《归去来》','四个剧目各设一个市集，观众完成任务后，拿着凭证到兑换点领取纪念品。'],
+    ['vista','voice-script','旁白与画面脚本','个人练习','一份实习前的新闻短片习作。左栏是解说，右栏逐句对应拟用画面。人物信息已隐去。'],
+    ['hbn-research','hbn-p20','校园活动策划','HBN','将问卷里的学生需求转成试用、体验和创作征集方案，详见策划案第 20 至 21 页。'],
+    ['popka','popka-calls','装台与联排','《晚安，泊普卡》','每一行对应一段进场时间和负责人，依次安排物资、技术合成、对光、检票和候场。'],
+    ['window','window-rehearsal','七周排练表','冬夜专场','先分幕排练，到第五周合成全剧。最后一周进剧场，在两场演出之间安排一次修整。']
+  ];
+  let example = 0;
+  const listBox = $('.doc-index');
+  const sampleItems = samples.map(([id,file]) => {
+    const p = byId(id), filename = file + '.webp';
+    const i = p.files.indexOf(filename);
+    return { file: filename, caption: p.captions[i] };
+  });
+  const sampleGallery = {files:sampleItems.map(d => d.file), captions:sampleItems.map(d => d.caption)};
+  function pickExample(i) {
+    example = i;
+    const [id,file,label,source,note] = samples[i];
+    const img = $('.paper-preview img');
+    img.alt = source + ' ' + label;
+    img.src = 'media/' + file + '.webp';
+    $('.paper-preview').setAttribute('aria-label','放大查看'+img.alt);
+    $('.sample figcaption').textContent = note;
+    $('#source-project').href = '#project/' + id;
+    $('#source-project').textContent = id === 'vista' ? '另看实习作品 ↗' : '查看项目 ↗';
+    $('#source-image').href = img.src;
+    $$('.doc-index button').forEach((btn,n)=>btn.setAttribute('aria-pressed',n===i));
+  }
+  samples.forEach(([id,file,label,source],i) => {
+    const btn = document.createElement('button');
+    btn.innerHTML = '<span>' + pad(i+1) + '</span><b>' + label + '</b><small>' + source + '</small>' + icon('arrow');
+    btn.onclick = () => pickExample(i);
+    listBox.append(btn);
+  });
+  pickExample(0);
+  $('.paper-preview').onclick = () => { active=sampleGallery; showPhoto(example); };
+  viewer.addEventListener('close', () => {
+    if (active===sampleGallery) pickExample(imageIndex);
+  });
   function showPhoto(n) {
     imageIndex = (n + active.files.length) % active.files.length;
     photo.src = 'media/' + active.files[imageIndex];
@@ -199,12 +291,25 @@
       '</p><h2 id="project-title">' + item.title + '</h2><p class="project-description">' + item.description + '</p>';
     if (item.doc) {
       const info = item.doc === 'hbn' ? '40 页 · 24 MB' : '14 页 · 876 KB';
-      body.insertAdjacentHTML('beforeend','<a class="line-link" target="_blank" rel="noopener" href="files/' + item.doc + '.pdf">阅读全文 <span>PDF · ' + info + '</span>' + icon('away') + '</a>');
+      body.insertAdjacentHTML('beforeend','<a class="line-link" target="_blank" rel="noopener" href="files/' + item.doc + '.pdf">' + (item.doc === "hbn" ? "查看完整策划案" : "阅读全文") + ' <span>PDF · ' + info + '</span>' + icon('away') + '</a>');
     }
     const addDetail = () => {
       if (item.detail) body.insertAdjacentHTML('beforeend','<p class="detail">' + item.detail + '</p>');
     };
-    if (!film) addDetail();
+    addDetail();
+    const workFiles=item.files.filter(file=>sampleItems.some(d=>d.file===file));
+    if(workFiles.length) {
+      const shortcuts=document.createElement('div');
+      shortcuts.className='doc-links';
+      workFiles.forEach(file=>{
+        const n=sampleItems.findIndex(d=>d.file===file);
+        const shortcut=document.createElement('button');
+        shortcut.textContent=(item.id==='vista'?'个人练习 · ':'')+samples[n][2]+' ↗';
+        shortcut.onclick=()=>showPhoto(item.files.indexOf(file));
+        shortcuts.append(shortcut);
+      });
+      body.append(shortcuts);
+    }
     item.files.forEach((file,i) => {
       const figure = document.createElement('figure');
       figure.innerHTML = '<button class="picture" aria-label="放大查看' + item.captions[i] + '"><img alt="' + item.captions[i] + '" loading="' + (i ? 'lazy':'eager') + '" src="media/' + file + '"><span class="round">' + icon('zoom') + '</span></button><figcaption>' + item.captions[i] + '</figcaption>';
@@ -213,9 +318,16 @@
       const size = () => pic.parentElement.classList.toggle('tall', pic.naturalHeight / pic.naturalWidth > 1.28);
       pic.addEventListener('load',size);
       if (pic.complete) size();
-      body.append(figure);
+      if (item.id==='vista' && i<5) figure.classList.add('vertical');
+      if (item.id==='vista' && i===5) {
+        body.insertAdjacentHTML('beforeend','<h3 class="exercise">个人练习</h3>');
+      }
+      if (item.id==='vista' && i<5) {
+        if(i===0) body.insertAdjacentHTML('beforeend','<div class="video-grid"></div>');
+        $('.video-grid',body).append(figure);
+      } else body.append(figure);
     });
-    if (film) addDetail();
+
     if (item.id === 'ear') body.append(breakdown());
     const nextButton = $('.next-project');
     $('b',nextButton).textContent = next.title;
@@ -261,8 +373,13 @@
     const box = project.getBoundingClientRect();
     if (e.target === project && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) closeProject();
   });
-  addEventListener('hashchange', syncProject);
+  addEventListener('hashchange', () => {
+    const wasOpen = project.open;
+    syncProject();
+    if (!wasOpen) applyDirection(true);
+  });
   syncProject();
+  applyDirection(true);
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input')) return;
     const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;

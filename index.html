@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11130f">
-<title>欧函 Ou Han ｜ 数据新闻、影视与戏剧作品集</title>
-<meta name="description" content="欧函，中国人民大学传播学与公共管理双学位。浏览台湾微电影《耳》《传纸条》、RUC 新闻坊获奖报道与人大话剧团作品，查看个人履历与联系方式。">
+<title>欧函 Ou Han ｜ 内容运营、产品运营、内容制作与营销策划作品集</title>
+<meta name="description" content="欧函，中国人民大学传播学与公共管理双学位。作品包括 Vista 看天下视频号、微电影《耳》、HBN 用户调研及话剧团宣传，附拍摄排期、活动策划与简历。">
 <meta property="og:title" content="欧函 Ou Han · 个人作品集">
-<meta property="og:description" content="数据新闻、影像创作与戏剧制作。台湾微电影《耳》制片、《传纸条》摄影。">
+<meta property="og:description" content="内容运营、产品运营、内容制作与营销策划。查看视频号作品、用户调研、拍摄排期和品牌营销策划。">
 <meta property="og:image" content="https://ouhan0716.github.io/portfolio/media/ear-1.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="media/ear-1.jpg" as="image">
-<link rel="stylesheet" href="styles.css?v=20261216">
-<script defer src="works.js?v=20261216"></script>
-<script defer src="app.js?v=20261216"></script>
+<link rel="stylesheet" href="styles.css?v=20261221d">
+<script defer src="works.js?v=20261221d"></script>
+<script defer src="app.js?v=20261221d"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,6 +37,7 @@
  <nav aria-label="主导航" id="nav">
   <a href="#top" aria-current="location">首页</a>
   <a href="#works">作品集</a>
+  <a href="#materials">工作底稿</a>
   <a href="#about">关于我</a>
  </nav>
  <a class="contact-link" href="#contact">联系我<svg class="icon"><use href="#away"/></svg></a>
@@ -50,11 +51,11 @@
   <div class="hero-copy">
    <p class="kicker"><i></i>PORTFOLIO <span>/</span> 2026</p>
    <h1>欧函<img src="signature.svg" alt="Ou Han" class="signature"></h1>
-   <p class="disciplines">数据新闻 <i></i> 影像创作 <i></i> 戏剧制作</p>
-   <p class="school">中国人民大学<span>·</span>传播学与公共管理双学位</p>
+   <p class="disciplines"><a href="#works/content" data-focus="内容运营">内容运营</a><i></i><a href="#works/product" data-focus="产品运营">产品运营</a><i></i><a href="#works/production" data-focus="内容制作">内容制作</a><i></i><a href="#works/marketing" data-focus="营销策划">营销策划</a></p>
+   <p class="school">中国人民大学 2027 届<span>·</span>传播学与公共管理双学位</p>
    <div class="hero-actions">
-    <a class="primary" href="#works">浏览作品<svg class="icon down"><use href="#arrow"/></svg></a>
-    <a class="download" href="files/ou-han.pdf" download="欧函-个人简历.pdf"><svg class="icon"><use href="#download"/></svg>下载简历</a>
+    <a class="primary" href="#works" data-focus="精选">浏览作品<svg class="icon down"><use href="#arrow"/></svg></a>
+    <a class="download" href="files/ou-han.pdf?v=20261221" download="欧函的实习简历.pdf"><svg class="icon"><use href="#download"/></svg>下载简历</a>
    </div>
   </div>
   <div class="hero-bottom">
@@ -70,7 +71,10 @@
 <section class="works wrap" id="works" aria-labelledby="work-title">
  <div class="section-title">
   <div class="section-name"><h2 id="work-title">精选作品</h2><span lang="en">SELECTED WORKS</span></div>
-  <button class="toggle-all line-link" aria-expanded="false" aria-controls="tools">全部作品 <span class="count">26</span><svg class="icon"><use href="#arrow"/></svg></button>
+  <button class="toggle-all line-link" aria-expanded="false" aria-controls="tools">全部作品 <span class="count">27</span><svg class="icon"><use href="#arrow"/></svg></button>
+ </div>
+ <div id="focus" role="group" aria-label="按工作方向浏览">
+  <button aria-pressed="true">精选</button><button aria-pressed="false">内容运营</button><button aria-pressed="false">产品运营</button><button aria-pressed="false">内容制作</button><button aria-pressed="false">营销策划</button>
  </div>
  <div id="tools" hidden>
   <div class="filters" role="group" aria-label="按类别筛选"></div>
@@ -82,34 +86,54 @@
  <div id="results" class="sr-only" role="status"></div>
  <div id="gallery"></div>
  <div class="empty" hidden><p>没有找到符合条件的作品</p><button id="reset" class="line-link">清除筛选<svg class="icon"><use href="#arrow"/></svg></button></div>
- <noscript>请启用 JavaScript 浏览完整作品集。你也可以<a href="files/ou-han.pdf">直接查看个人简历</a>。</noscript>
+ <noscript>请启用 JavaScript 浏览完整作品集。你也可以<a href="files/ou-han.pdf?v=20261221">直接查看个人简历</a>。</noscript>
  <div class="more"><button class="toggle-all secondary" aria-expanded="false" aria-controls="tools">查看全部作品<svg class="icon"><use href="#arrow"/></svg></button></div>
+</section>
+<section id="materials" class="wrap" aria-labelledby="material-title">
+ <div class="section-title">
+  <div class="section-name"><h2 id="material-title">工作底稿</h2><span lang="en">WORKING FILES</span></div>
+  <a class="line-link" href="files/hbn.pdf" target="_blank" rel="noopener">完整营销策划案 <span>PDF</span><svg class="icon"><use href="#away"/></svg></a>
+ </div>
+ <div class="desk">
+  <div class="doc-index" role="group" aria-label="选择工作底稿"></div>
+  <figure class="sample">
+   <button class="paper-preview" aria-label="放大底稿"><img alt="" loading="lazy"><span class="round"><svg class="icon"><use href="#zoom"/></svg></span></button>
+   <figcaption aria-live="polite"></figcaption>
+   <div class="sample-links"><a id="source-project" class="line-link">查看项目</a><a id="source-image" class="line-link" target="_blank" rel="noopener">查看原图<svg class="icon"><use href="#away"/></svg></a></div>
+  </figure>
+ </div>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
  <div class="wrap">
   <div class="section-title">
    <div class="section-name"><h2 id="about-title">关于我</h2><span lang="en">ABOUT ME</span></div>
-   <a class="line-link" href="files/ou-han.pdf" target="_blank" rel="noopener">查看简历 <span>PDF</span><svg class="icon"><use href="#away"/></svg></a>
+   <a class="line-link" href="files/ou-han.pdf?v=20261221" target="_blank" rel="noopener">查看简历 <span>PDF</span><svg class="icon"><use href="#away"/></svg></a>
   </div>
   <div class="bio">
    <div class="profile">
     <div class="identity">
      <img src="media/portrait.webp" loading="lazy" alt="欧函个人照" width="110" height="146">
-     <div><h3>欧函 <i>Ou Han</i></h3><p>中国人民大学</p><p>传播学与公共管理双学位</p></div>
+     <div><h3>欧函 <i>Ou Han</i></h3><p>中国人民大学 · 2027 届</p><p>传播学与公共管理双学位</p><p>已保研至本校新闻学院</p></div>
     </div>
-    <div class="intro" style="text-wrap:balance">
-     <p>我在 RUC 新闻坊采写多篇数据新闻和深度报道，擅长从公开数据中挖掘线索，用统计分析和图表讲清复杂议题。在 2026 数据内容年度案例征集中，我参与的两篇报道获评杰出案例，一篇获评优秀案例。</p>
-     <p style="margin-top:.85em">我曾担任微电影《耳》的制片，为《传纸条》掌镜。在人大艺术团，我参与统筹十余场演出，负责场务招募、培训与现场调度。在上海市静安区市场监管局实习时，我协助处理投诉举报、整理行政文书。</p>
+    <div class="intro">
+     <p>我在 Vista 看天下做过视频号编辑，也在 RUC 新闻坊参与数据报道。从选题到发布，我关心读者为什么点开一篇内容，又在哪里停下来。新闻坊的年度回顾里，我们把 162 个选题和读者的完读、转发反馈放在一起看。</p>
+     <p>我也做微电影制片和活动策划。在人大话剧团，我们把四部戏搬进校园市集，让观众在开演前就能跟角色对戏。做 HBN 营销策划时，我从 130 份有效问卷里梳理年轻人的护肤需求和内容偏好。</p>
     </div>
+    <div class="about-work"><a href="#project/ruc-2025">阅读反馈与内容复盘 ↗</a><a href="#project/hbn-research">问卷与营销方案 ↗</a></div>
     <div class="facts"><p><b>3.82<small> / 4.00</small></b>平均绩点</p><p><b>3<small> / 14</small></b>专业排名</p><p><b>7.0</b>雅思成绩</p></div>
-    <div class="tools-text"><p><strong>数据分析</strong>Stata、SPSS、Dycharts、Flourish</p><p><strong>内容制作</strong>Illustrator、剪映、可画、秀米</p><p><strong>工作语言</strong>普通话、英语、粤语（日常交流）</p></div>
+    <div class="tools-text"><p><strong>数据分析</strong>Stata、SPSS、Dycharts、Flourish</p><p><strong>内容制作</strong>Illustrator、剪映、可画、秀米</p><p><strong>工作语言</strong>英语（雅思 7.0、六级 535 分）、粤语（日常交流）</p></div>
    </div>
    <div class="experience">
     <details open>
-     <summary>实习与实践<span>01</span></summary>
-     <article><time>2025.09 — 至今</time><h4>RUC 新闻坊 <small>编辑</small></h4><p>从选题、公开数据采集和核验，到可视化制图、统筹撰稿及校对定稿，参与多篇数据报道的制作。</p><a href="#project/africa">查看《秋招大学生，转身向非洲？》 ↗</a></article>
-     <article><time>2026.07 — 08</time><h4>上海市静安区市场监督管理局 <small>政务实习生</small></h4><p>协助处理投诉举报案件、整理文书，随工作人员走访企业和个体工商户，参与日常检查。</p></article>
-     <article><time>2026.01 — 04</time><h4>Vista 看天下 <small>媒体部编辑</small></h4><p>跟踪热点、提出视频号选题并汇报立项，独立撰写短视频脚本，跟进剪辑直至成片。</p><a href="#project/vista">查看视频号选题 ↗</a></article>
+     <summary>实习经历<span>01</span></summary>
+     <article><time>2026.01 — 04</time><h4>Vista 看天下 <small>媒体部视频号编辑实习生</small></h4>
+      <p>每天在选题会上分享新闻，根据视频号受众和画面表现力筛选热点，独立撰写 1–2 份策划案。跟踪同类视频，比较叙事结构和画面风格，向团队推荐选题。</p>
+      <p>从长访谈中提炼原话，编排采访、现场画面与口播，独立写脚本、录口播。和编辑、剪辑、审核同事一起跟进修改和发布。</p>
+      <p>筛选可商用素材，借助 AI 视频及生图工具补充画面、呈现信息。完成剪辑和交付，并按项目和场次命名、归档素材。</p>
+      <a href="#project/vista">五条视频号代表作 ↗</a></article>
+     <article><time>2026.07 — 08</time><h4>上海市静安区市场监督管理局 <small>政务实习生</small></h4>
+      <p>协助处理服装质量、商品功效宣传等投诉举报，整理询问笔录、行政复议答复材料与证据清单。随队走访企业和个体工商户，参与企业年报核查材料归档。</p>
+      <p>清洗餐饮进货明细和平台交易数据，交叉核对 421 笔订单的数量、金额和时间。使用 AI 辅助文书归类，向同事演示重复性工作的处理方法。</p></article>
     </details>
     <details>
      <summary>获奖报道与荣誉<span>02</span></summary>
@@ -118,9 +142,10 @@
      <article><h4>中国人民大学</h4><p>三好学生、优秀学生奖学金、社会工作与志愿服务骨干三等奖学金、优秀文体骨干奖学金。</p></article>
     </details>
     <details>
-     <summary>影视与戏剧<span>03</span></summary>
-     <article><time>2026</time><h4>台湾微电影</h4><a href="#project/ear">《耳》 · 制片 ↗</a><a href="#project/notes">《传纸条》 · 摄影 ↗</a></article>
-     <article><time>2023.09 — 2026.06</time><h4>中国人民大学学生艺术团</h4><p>担任演出部副部、话剧团业务负责人，参与统筹十余场演出，负责场务招募、培训和现场协调，带领宣传组制作图文和视频。</p><a href="#project/popka">《晚安，泊普卡》 · 联合制作人 ↗</a><a href="#project/stage">《双下山》 · 饰本无 ↗</a></article>
+     <summary>影视与校园经历<span>03</span></summary>
+     <article><time>2026.09 — 2027.01</time><h4>世新大学 <small>广电系电影组交换生</small></h4><p>担任微电影《耳》《痂锁》制片，负责筹拍、预算和现场排期。在《传纸条》中担任摄影，负责视觉设计与拍摄。</p><a href="#project/ear">《耳》 · 制片 ↗</a><a href="#project/notes">《传纸条》 · 摄影 ↗</a></article>
+     <article><time>2023.09 — 2026.06</time><h4>中国人民大学学生艺术团</h4><p>担任演出部负责人、话剧团业务负责人，参与统筹十余场演出。做过毕业大戏制作人、冬夜专场导演和宣传组组长，协调短片拍摄、定妆照和票务推送。</p><a href="#project/popka">《晚安，泊普卡》 · 联合制作人 ↗</a><a href="#project/window">《窗户上有人！》 · 导演 ↗</a><a href="#project/homecoming">《归去来》 · 宣传组组长 ↗</a><a href="#project/stage">《双下山》 · 饰本无 ↗</a></article>
+     <article><time>2025.09 — 至今</time><h4>RUC 新闻坊 <small>学生编辑</small></h4><p>策划数据新闻和深度报道，采集、核验公开信息，制作图表，协调撰稿、校对和定稿。</p><a href="#project/africa">查看《秋招大学生，转身向非洲？》 ↗</a></article>
      <article><time>2024</time><h4>剧情短片</h4><a href="#project/lottery">《摸彩》 · 联合导演 ↗</a></article>
     </details>
     <details>

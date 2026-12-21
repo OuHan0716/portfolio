@@ -89,7 +89,6 @@
   const paths = {
     '精选': ['vista','ruc-2025','ear','hbn-research','homecoming','creator-profiles','popka','cherry-editorial'],
     '内容运营': ['vista','ruc-2025','homecoming','cherry-editorial','winter-editorial','captcha','farewell','shanbei-editorial'],
-    '产品运营': ['ruc-2025','creator-profiles','hbn-research','pet-travel'],
     '内容制作': ['ear','vista','window','popka','notes','stage','lottery','theatre'],
     '营销策划': ['hbn-research','homecoming','cherry-editorial','winter-editorial']
   };
@@ -109,26 +108,21 @@
     else renderGallery();
   }
   // Each portfolio direction can be shared directly with a recruiter.
-  const focusLinks = $$('[data-focus]');
+  const focusButtons = $$('#focus button');
   function applyDirection(scroll) {
-    const link = focusLinks.find(el => el.hash === location.hash);
-    if (!link) return;
-    setFocus(link.dataset.focus);
+    if (location.hash !== '#works' && !location.hash.startsWith('#works/')) return;
+    const button = focusButtons.find(btn => btn.dataset.route === location.hash);
+    if (!button) history.replaceState(null, '', '#works');
+    setFocus(button ? button.textContent : '精选');
     if(scroll) works.scrollIntoView({behavior:'instant'});
   }
-  for (const btn of $$('#focus button')) btn.onclick = () => {
-    const link = focusLinks.find(el => el.dataset.focus === btn.textContent);
+  for (const btn of focusButtons) btn.onclick = () => {
     setFocus(btn.textContent);
-    history.replaceState(null,'',link.hash);
+    history.replaceState(null,'',btn.dataset.route);
   };
-  for (const link of focusLinks) link.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    setFocus(link.dataset.focus);
-    works.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+  for (const link of $$('a[href="#works"]')) link.addEventListener('click', e => {
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) setFocus('精选');
   });
-  for (const link of $$('nav a[href="#works"]')) link.addEventListener('click', () => setFocus('精选'));
   let all = false, category = '全部', selection = featured;
   const categories = ['全部','微电影','数据新闻','戏剧','图文与策划','视觉设计'];
   const label = p => ['ear','notes'].includes(p.id) ? '台湾微电影' : p.category;
@@ -142,7 +136,7 @@
       const text = [p.title, p.focus, ...Object.keys(paths).filter(k=>paths[k].includes(p.id)), p.summary, label(p), p.tag, p.year, p.description, p.detail, p.source, ...p.captions].join(' ').toLocaleLowerCase();
       return (category === '全部' || p.category === category) && q.every(word => text.includes(word));
     }) : paths[focus].map(byId);
-    for (const btn of $$('#focus button')) btn.setAttribute('aria-pressed', btn.textContent === focus);
+    for (const btn of focusButtons) btn.setAttribute('aria-pressed', btn.textContent === focus);
     for (const btn of $$('.filters button')) btn.setAttribute('aria-pressed', btn.textContent === category);
     $('#results').textContent = '共 ' + selection.length + ' 个项目';
     $('.empty').hidden = selection.length > 0;

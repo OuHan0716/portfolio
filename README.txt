@@ -19,7 +19,6 @@
 
 按方向浏览
 #works/content 内容运营
-#works/product 产品运营
 #works/production 内容制作
 #works/marketing 营销策划
 #materials 工作底稿。只使用脱敏后的页面节选。

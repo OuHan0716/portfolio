@@ -54,8 +54,7 @@ nav a[aria-current]:after{transform:translateX(-50%) scale(1)}
 .kicker span{color:#ffffff82;margin:0 -6px;font-weight:400}
 h1{font:600 clamp(105px,min(10.5vw,17.5svh),200px)/1.15 var(--title);letter-spacing:.04em;margin:23px 0 27px -.045em;position:relative;width:max-content}
 .signature{position:absolute;left:94%;bottom:-1%;width:1.62em;max-width:none;transform:rotate(-4deg)}
-.disciplines{display:flex;align-items:center;gap:19px;font-size:clamp(18px,1.48vw,27px);font-weight:500;letter-spacing:.12em}
-.disciplines i{height:15px;width:1px;background:#f4f2e577;transform:rotate(21deg)}
+.graduate{font-size:clamp(17px,1.35vw,24px);font-weight:500;letter-spacing:.05em}
 .school{font-size:clamp(14px,1.03vw,17px);color:#ffffffbd;letter-spacing:.08em;margin-top:10px}
 .school span{margin:0 11px}
 .hero-actions{gap:34px;margin-top:40px;font-size:15px;font-weight:500;letter-spacing:.05em}
@@ -118,7 +117,8 @@ h2{font:600 clamp(36px,3.4vw,64px)/1.2 var(--title);letter-spacing:.025em}
 .identity h3{font:600 30px var(--title);margin-bottom:12px}
 .identity h3 i{font:italic 24px Georgia,serif;margin-left:7px;color:#ae3b1b}
 .identity p,.tools-text p{font-size:14px;color:#40423c;line-height:1.95}
-.intro{line-height:2;margin:28px 0;font-size:16px}
+.intro{line-height:2;margin:28px 0;font-size:16px;text-wrap:pretty}
+.intro strong{font-weight:650;margin-right:.8em}
 .facts{display:flex;justify-content:space-between;padding:24px 0;border-block:1px solid #c7c7be}
 .facts p{display:grid;gap:5px;font-size:13px;color:var(--dim)}
 .facts b{font:normal 36px/1.2 Georgia,serif;color:var(--ink)}
@@ -227,7 +227,7 @@ figcaption{margin-top:9px;color:var(--dim);font-size:13px;letter-spacing:.02em}
  .hero-copy{margin-top:-30px}
  .frame[data-scene=ear]{left:3%;object-position:46% 52%}
  h1{font-size:98px}
- .disciplines{gap:12px;font-size:17px;letter-spacing:.05em}
+ .graduate{font-size:16px;letter-spacing:.025em}
  .school{font-size:13px;letter-spacing:.03em}
  .hero-actions{gap:24px}
  .signature{left:94%;bottom:1%;width:1.45em}
@@ -260,7 +260,7 @@ figcaption{margin-top:9px;color:var(--dim);font-size:13px;letter-spacing:.02em}
  .kicker i{width:24px}
  h1{font-size:clamp(72px,22vw,100px);margin:14px 0 19px -.045em}
  .signature{width:1.6em;left:94%;bottom:1%}
- .disciplines{font-size:16px;gap:13px;letter-spacing:.09em}
+ .graduate{font-size:clamp(14px,4vw,17px);letter-spacing:.025em}
  .school{font-size:13px;letter-spacing:.04em;margin-top:7px}
  .school span{margin:0 8px}
  .hero-actions{margin-top:26px;font-size:14px}
@@ -333,15 +333,13 @@ figcaption{margin-top:9px;color:var(--dim);font-size:13px;letter-spacing:.02em}
 }
 @media(max-width:380px){
  .track{width:20px}.carousel{gap:6px}.credit-type{font-size:10px}
- .disciplines{font-size:15px}.school{font-size:12px}
+ .school{font-size:12px}
  .hero-actions{gap:22px}.hero-copy{width:100%}
  .tools-text strong{display:block}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* Featured work and project documents */
-.disciplines a{white-space:nowrap;transition:color .2s}
-.disciplines a:is(:focus-visible,:hover){color:#ffac82}
 .frame[data-scene=homecoming],.frame[data-scene=window]{left:18%;width:86%;mask-image:linear-gradient(90deg,transparent,#000 36%);filter:brightness(.87)}
 .frame[data-scene=homecoming]{object-position:65% 50%}
 .frame[data-scene=window]{object-position:62% 40%}
@@ -393,7 +391,6 @@ figcaption{margin-top:9px;color:var(--dim);font-size:13px;letter-spacing:.02em}
  h1{font-size:clamp(104px,min(10.4vw,15.5svh),180px);margin-block:16px 19px}
  .hero-actions{margin-top:29px}
  .hero-bottom{bottom:clamp(21px,3.3svh,45px)}
- .disciplines{font-size:clamp(16px,1.31vw,23px);gap:clamp(12px,1.08vw,24px);letter-spacing:.06em}
  .frame[data-scene=ear]{object-position:52% 55%}
 }
 @media(max-width:1100px){
@@ -403,7 +400,6 @@ figcaption{margin-top:9px;color:var(--dim);font-size:13px;letter-spacing:.02em}
  .doc-index small{font-size:12px}
  .desk{gap:3%;grid-template-columns:40fr 57fr}
  .hero{height:clamp(565px,68svh,735px)}
- .disciplines{font-size:16px;gap:12px;letter-spacing:.03em}
 }
 @media(max-width:800px){
  .doc-index small{display:none}
@@ -414,7 +410,6 @@ figcaption{margin-top:9px;color:var(--dim);font-size:13px;letter-spacing:.02em}
  .hero{height:clamp(575px,77svh,740px)}
  .hero-inner{padding-top:clamp(86px,11svh,113px)}
  .hero-actions{margin-top:21px}
- .disciplines{font-size:clamp(13px,3.64vw,16.5px);letter-spacing:.015em;gap:clamp(6px,2.12vw,10px)}
  .frame[data-scene=homecoming],.frame[data-scene=window]{left:0;width:100%;height:61%;mask-image:linear-gradient(transparent,black 25%)}
  .frame[data-scene=ear]{height:61%;object-position:64% 51%}
  #works{padding-top:32px}
@@ -455,8 +450,10 @@ figcaption{margin-top:9px;color:var(--dim);font-size:13px;letter-spacing:.02em}
  .card-note{font-size:14px}
 }
 @media(max-width:370px){
- .disciplines{font-size:12.5px;gap:6px}
+ .graduate{letter-spacing:0}
  .school{font-size:11.5px;letter-spacing:0}
+ .identity{gap:12px}
+ .identity p{font-size:12px}
  #focus button{font-size:12px}
  #materials .section-name h2{font-size:25px}
 }
